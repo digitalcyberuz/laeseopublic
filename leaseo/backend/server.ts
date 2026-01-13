@@ -1,4 +1,3 @@
-
 import express from 'express';
 import cors from 'cors';
 import jwt from 'jsonwebtoken';
@@ -38,34 +37,30 @@ const db = {
 // Initialize Mock Data
 // We intentionally use a simple hashed string or sync hash if possible, 
 // but sticking to async with a logged completion message.
-(async () => {
-  try {
-    const hashedPassword = await bcrypt.hash('password', 10);
-    db.admins.push({
-      id: 'admin-1',
-      email: 'admin@leaseo.com',
-      password: hashedPassword
-    });
-    
-    // Add a default lessor for testing
-    const lessorPass = await bcrypt.hash('password', 10);
-    db.lessors.push({
-       id: 'l1',
-       fullName: 'Partner One',
-       email: 'partner1@leaseo.com',
-       password: lessorPass,
-       isActive: true,
-       createdAt: new Date()
-    });
-    
-    console.log('--- MOCK DB INITIALIZED ---');
-    console.log('Admin:  admin@leaseo.com / password');
-    console.log('Lessor: partner1@leaseo.com / password');
-    console.log('---------------------------');
-  } catch (e) {
-    console.error("Error initializing mock DB:", e);
-  }
-})();
+// (async () => {
+//   try {
+//     const hashedPassword = await bcrypt.hash('password', 10);
+//     db.admins.push({
+//       id: 'admin-1',
+//       email: 'admin@leaseo.com',
+//       password: hashedPassword
+//     });
+
+//     const lessorPass = await bcrypt.hash('password', 10);
+//     db.lessors.push({
+//        id: 'l1',
+//        fullName: 'Partner One',
+//        email: 'partner1@leaseo.com',
+//        password: lessorPass,
+//        isActive: true,
+//        createdAt: new Date()
+//     });
+
+//     console.log('--- MOCK DB INITIALIZED ---');
+//   } catch (e) {
+//     console.error(e);
+//   }
+// })();
 
 // Health Check Endpoint
 app.get('/api/health', (req, res) => {
